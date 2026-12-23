@@ -1,0 +1,452 @@
+<dashboard version="2" theme="dark">
+    <label>System log</label>
+    <description>Short dumps, communication errors and stopped processes, read through SAPControl.</description>
+    <definition><![CDATA[
+{
+  "title": "System log (SM21)",
+  "description": "Short dumps, communication errors and stopped processes, read through SAPControl.",
+  "visualizations": {
+    "viz_01": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/sap_abap_security_for_splunk/tabs/overview_off.svg",
+        "preserveAspectRatio": true
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/sap_abap_security_for_splunk/overview",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_02": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/sap_abap_security_for_splunk/tabs/access_off.svg",
+        "preserveAspectRatio": true
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/sap_abap_security_for_splunk/access",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_03": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/sap_abap_security_for_splunk/tabs/syslog_on.svg",
+        "preserveAspectRatio": true
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/sap_abap_security_for_splunk/syslog",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_04": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/sap_abap_security_for_splunk/tabs/sources_off.svg",
+        "preserveAspectRatio": true
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/sap_abap_security_for_splunk/sources",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_05": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/sap_abap_security_for_splunk/tabs/guide_off.svg",
+        "preserveAspectRatio": true
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/sap_abap_security_for_splunk/guide",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_06": {
+      "type": "splunk.rectangle",
+      "options": {
+        "fillColor": "#171A20",
+        "strokeColor": "#2A2F38",
+        "rx": 10
+      }
+    },
+    "viz_07": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/sap_abap_security_for_splunk/icons/app_book.svg",
+        "preserveAspectRatio": true
+      }
+    },
+    "viz_08": {
+      "type": "splunk.markdown",
+      "options": {
+        "markdown": "## System log (SM21)\nShort dumps, communication errors and stopped processes, read through SAPControl.",
+        "fontColor": "#E6E9EE",
+        "backgroundColor": "transparent",
+        "fontSize": "default"
+      }
+    },
+    "viz_09": {
+      "type": "splunk.column",
+      "options": {
+        "backgroundColor": "#171A20",
+        "legendDisplay": "top",
+        "xAxisTitleVisibility": "hide",
+        "yAxisTitleVisibility": "hide",
+        "showYMajorGridLines": true,
+        "stackMode": "stacked",
+        "seriesColorsByField": {
+          "critical": "#DC4E41",
+          "high": "#F1813F",
+          "medium": "#F8BE34",
+          "low": "#53A051",
+          "informational": "#4B5563"
+        }
+      },
+      "dataSources": {
+        "primary": "s1"
+      },
+      "title": "Messages by gravity"
+    },
+    "viz_10": {
+      "type": "splunk.pie",
+      "options": {
+        "backgroundColor": "#171A20",
+        "labelDisplay": "valuesAndPercentage",
+        "showDonutHole": true,
+        "seriesColors": [
+          "#0070F2",
+          "#F8BE34",
+          "#7AA2FF",
+          "#F1813F",
+          "#2DD4BF",
+          "#C084FC",
+          "#94A3B8",
+          "#F472B6"
+        ]
+      },
+      "dataSources": {
+        "primary": "s2"
+      },
+      "title": "By system"
+    },
+    "viz_11": {
+      "type": "splunk.table",
+      "options": {
+        "backgroundColor": "#171A20",
+        "tableFormat": {
+          "rowBackgroundColors": "> table | seriesByIndex(0) | pick(rowBg)",
+          "headerBackgroundColor": "#1F242D",
+          "headerColor": "#E6E9EE"
+        },
+        "columnFormat": {
+          "Severity": {
+            "width": 100,
+            "rowBackgroundColors": "> table | seriesByName(\"Severity\") | matchValue(bg_severity)",
+            "rowColors": "> table | seriesByName(\"Severity\") | matchValue(fg_severity)"
+          },
+          "Text": {
+            "width": 380
+          },
+          "Transaction": {
+            "width": 110
+          },
+          "Last": {
+            "width": 142
+          }
+        },
+        "count": 10,
+        "showInternalFields": false,
+        "font": "proportional"
+      },
+      "dataSources": {
+        "primary": "s3"
+      },
+      "title": "Messages",
+      "context": {
+        "rowBg": [
+          "#171A20",
+          "#1A1E25"
+        ],
+        "bg_severity": [
+          {
+            "match": "critical",
+            "value": "#7A2E28"
+          },
+          {
+            "match": "high",
+            "value": "#7A2E28"
+          },
+          {
+            "match": "medium",
+            "value": "#7A5F1C"
+          },
+          {
+            "match": "low",
+            "value": "#1E4A66"
+          },
+          {
+            "match": "informational",
+            "value": "#3A414D"
+          }
+        ],
+        "fg_severity": [
+          {
+            "match": "critical",
+            "value": "#FFFFFF"
+          },
+          {
+            "match": "high",
+            "value": "#FFFFFF"
+          },
+          {
+            "match": "medium",
+            "value": "#FFFFFF"
+          },
+          {
+            "match": "low",
+            "value": "#FFFFFF"
+          },
+          {
+            "match": "informational",
+            "value": "#FFFFFF"
+          }
+        ]
+      }
+    }
+  },
+  "dataSources": {
+    "base": {
+      "type": "ds.search",
+      "name": "base",
+      "options": {
+        "query": "`sap_index` sourcetype=sap:abap:syslog\n| fillnull value=\"-\" user tcode\n| stats count as n max(_time) as last by dest instance severity mno text user tcode",
+        "queryParameters": {
+          "earliest": "$t$",
+          "latest": "now"
+        }
+      }
+    },
+    "s1": {
+      "type": "ds.search",
+      "name": "s1",
+      "options": {
+        "query": "`sap_index` sourcetype=sap:abap:syslog\n| timechart count by severity",
+        "queryParameters": {
+          "earliest": "$t$",
+          "latest": "now"
+        }
+      }
+    },
+    "s2": {
+      "type": "ds.chain",
+      "name": "s2",
+      "options": {
+        "extend": "base",
+        "query": "| stats sum(n) as messages by dest\n| table dest messages"
+      }
+    },
+    "s3": {
+      "type": "ds.chain",
+      "name": "s3",
+      "options": {
+        "extend": "base",
+        "query": "| sort 300 - n\n| eval last=strftime(last,\"%Y-%m-%d %H:%M\")\n| table severity mno text dest instance user tcode n last\n| rename severity AS \"Severity\", mno AS \"Message\", text AS \"Text\", dest AS \"System\", instance AS \"Instance\", user AS \"User\", tcode AS \"Transaction\", n AS \"Events\", last AS \"Last\""
+      }
+    }
+  },
+  "inputs": {
+    "in_time": {
+      "type": "input.dropdown",
+      "title": "Period",
+      "options": {
+        "token": "t",
+        "defaultValue": "-24h@h",
+        "items": [
+          {
+            "label": "Last 4 hours",
+            "value": "-4h@m"
+          },
+          {
+            "label": "Last 24 hours",
+            "value": "-24h@h"
+          },
+          {
+            "label": "Last 7 days",
+            "value": "-7d@h"
+          },
+          {
+            "label": "Last 30 days",
+            "value": "-30d@d"
+          }
+        ]
+      }
+    }
+  },
+  "defaults": {
+    "tokens": {
+      "default": {
+        "node": {
+          "value": "*"
+        },
+        "t": {
+          "value": "-24h@h"
+        }
+      }
+    }
+  },
+  "layout": {
+    "type": "absolute",
+    "options": {
+      "width": 1440,
+      "height": 974,
+      "display": "auto",
+      "backgroundColor": "#0E1014",
+      "showTitleAndDescription": false
+    },
+    "structure": [
+      {
+        "item": "viz_01",
+        "type": "block",
+        "position": {
+          "x": 20,
+          "y": 14,
+          "w": 126,
+          "h": 40
+        }
+      },
+      {
+        "item": "viz_02",
+        "type": "block",
+        "position": {
+          "x": 154,
+          "y": 14,
+          "w": 159,
+          "h": 40
+        }
+      },
+      {
+        "item": "viz_03",
+        "type": "block",
+        "position": {
+          "x": 321,
+          "y": 14,
+          "w": 143,
+          "h": 40
+        }
+      },
+      {
+        "item": "viz_04",
+        "type": "block",
+        "position": {
+          "x": 472,
+          "y": 14,
+          "w": 118,
+          "h": 40
+        }
+      },
+      {
+        "item": "viz_05",
+        "type": "block",
+        "position": {
+          "x": 598,
+          "y": 14,
+          "w": 102,
+          "h": 40
+        }
+      },
+      {
+        "item": "viz_06",
+        "type": "block",
+        "position": {
+          "x": 20,
+          "y": 66,
+          "w": 1400,
+          "h": 84
+        }
+      },
+      {
+        "item": "viz_07",
+        "type": "block",
+        "position": {
+          "x": 36,
+          "y": 80,
+          "w": 56,
+          "h": 56
+        }
+      },
+      {
+        "item": "viz_08",
+        "type": "block",
+        "position": {
+          "x": 104,
+          "y": 72,
+          "w": 1290,
+          "h": 74
+        }
+      },
+      {
+        "item": "viz_09",
+        "type": "block",
+        "position": {
+          "x": 20,
+          "y": 166,
+          "w": 930,
+          "h": 300
+        }
+      },
+      {
+        "item": "viz_10",
+        "type": "block",
+        "position": {
+          "x": 960,
+          "y": 166,
+          "w": 460,
+          "h": 300
+        }
+      },
+      {
+        "item": "viz_11",
+        "type": "block",
+        "position": {
+          "x": 20,
+          "y": 480,
+          "w": 1400,
+          "h": 460
+        }
+      }
+    ],
+    "globalInputs": [
+      "in_time"
+    ]
+  }
+}
+    ]]></definition>
+    <meta type="hiddenElements"><![CDATA[
+{"hideEdit": false, "hideOpenInSearch": false, "hideExport": false}
+    ]]></meta>
+</dashboard>
