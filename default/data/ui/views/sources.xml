@@ -265,7 +265,7 @@
       "type": "ds.search",
       "name": "base",
       "options": {
-        "query": "| tstats count as n max(_time) as last where index=* sourcetype IN (sap:sal, sap:abap:syslog) earliest=-7d by sourcetype host\n| eval minutes=round((now()-last)/60), status=case(minutes>1440,\"Silent\",minutes>240,\"Late\",true(),\"Receiving\")",
+        "query": "| tstats count as n max(_time) as last where `sap_index` sourcetype IN (sap:sal, sap:abap:syslog) earliest=-7d by sourcetype host\n| eval minutes=round((now()-last)/60), status=case(minutes>1440,\"Silent\",minutes>240,\"Late\",true(),\"Receiving\")",
         "queryParameters": {
           "earliest": "-24h@h",
           "latest": "now"
